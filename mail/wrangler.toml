@@ -1,0 +1,22 @@
+# uaesa-mail — Cloudflare Workers 网页邮箱（域名 uaesa.me）
+# 收信：Email Routing -> email() 处理器；发信：Resend API
+# 注意：database_id 下面是占位符，部署前先跑 `npx wrangler d1 create uaesa-mail-db`
+# 把返回的真实 database_id 填进来（本地 `wrangler dev --local` 用占位符即可）。
+
+name = "uaesa-mail"
+main = "src/index.js"
+compatibility_date = "2026-11-30"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "uaesa-mail-db"
+database_id = "e4ae2ad7-51cc-4806-85e1-89a0b54f5006"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MAIL"
+bucket_name = "uaesa-mail-raw"
+
+# Secrets（不要写在这里）：在 Cloudflare 后台设置
+#   INBOX_PASSWORD   收件箱登录密码（必填，否则无法登录）
+#   RESEND_API_KEY   Resend API Key（可选；不设则发信功能返回 503）

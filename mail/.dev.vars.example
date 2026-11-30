@@ -1,0 +1,2 @@
+# 本地测试用：复制成 .dev.vars 后填密码（.dev.vars 已在 .gitignore 里，不要提交）
+INBOX_PASSWORD=

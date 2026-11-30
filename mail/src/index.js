@@ -16,7 +16,7 @@ import PostalMime from 'postal-mime';
 
 // ===== 可改配置 =====
 // 默认发件地址：改这里即可（收信地址是 catch-all，任意 @uaesa.me 都进同一个收件箱）。
-const DEFAULT_FROM = 'admin@uaesa.me';
+const DEFAULT_FROM = 'monkiaski@uaesa.me';
 
 // 会话 cookie 有效期：30 天（秒）。
 const SESSION_MAX_AGE = 60 * 60 * 24 * 30;
